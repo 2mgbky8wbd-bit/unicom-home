@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>联通营业厅</title>
+<style>
+  :root {
+    --brand: #e60012;
+    --brand-grad: linear-gradient(135deg, #ff9a9e 0%, #f43f5e 45%, #e60012 100%);
+    --pink-card: #fdeef2;
+    --text: #222;
+    --sub: #8a8a8a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f5f7; color: var(--text);
+    max-width: 480px; margin: 0 auto; min-height: 100vh;
+    padding-bottom: 70px;
+  }
+  /* ===== 头部 ===== */
+  .header {
+    background: var(--brand-grad);
+    padding: 18px 16px 42px;
+    color: #fff;
+    border-radius: 0 0 22px 22px;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(255,255,255,.22);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700;
+  }
+  .logo-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+  .logo-en { font-size: 9px; opacity: .85; margin-top: 1px; letter-spacing: .5px; }
+  .header-set { font-size: 13px; opacity: .9; }
+  .phone {
+    margin-top: 14px; font-size: 20px; font-weight: 600;
+    letter-spacing: 1px; display: flex; align-items: center; gap: 8px;
+  }
+  .phone-tag {
+    font-size: 10px; font-weight: 400; background: rgba(255,255,255,.25);
+    padding: 2px 8px; border-radius: 20px; letter-spacing: 0;
+  }
+  /* ===== 卡片 ===== */
+  .cards {
+    display: flex; gap: 10px; margin: -26px 12px 0;
+    position: relative; z-index: 2;
+  }
+  .card {
+    flex: 1; background: #fff; border-radius: 14px;
+    padding: 12px 8px; text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  }
+  .card.pink { background: var(--pink-card); }
+  .card-label { font-size: 11px; color: var(--sub); }
+  .card-value { font-size: 17px; font-weight: 700; margin-top: 4px; }
+  .card-value small { font-size: 10px; font-weight: 400; color: var(--sub); }
+  .card-link { font-size: 10px; color: #b9b9b9; margin-top: 4px; }
+  /* ===== 搜索 ===== */
+  .search {
+    margin: 14px 12px 4px; background: #fff; border-radius: 22px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .search svg { flex: none; }
+  .search input {
+    border: none; outline: none; background: transparent;
+    font-size: 13px; flex: 1; color: var(--text);
+  }
+  .search input::placeholder { color: #b3b3b3; }
+  /* ===== 服务宫格 ===== */
+  .section-title {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px 6px;
+  }
+  .section-title b { font-size: 15px; }
+  .section-title span { font-size: 11px; color: var(--sub); }
+  .grid {
+    background: #fff; margin: 0 12px; border-radius: 14px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .grid-item {
+    padding: 14px 4px 12px; text-align: center;
+    border-right: 1px solid #f4f4f4; border-bottom: 1px solid #f4f4f4;
+  }
+  .grid-item:nth-child(4n) { border-right: none; }
+  .grid-item:nth-child(n+5) { border-bottom: none; }
+  .grid-icon {
+    width: 34px; height: 34px; margin: 0 auto 6px;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .grid-name { font-size: 11px; color: #444; }
+  .grid-item:active { background: #fafafa; }
+  /* ===== 客服条 ===== */
+  .service-bar {
+    margin: 12px; background: var(--pink-card); border-radius: 12px;
+    padding: 11px 14px; font-size: 12px; color: #a34a58;
+    display: flex; align-items: center; gap: 8px;
+  }
+  /* ===== 底部导航 ===== */
+  .tabbar {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; background: #fff;
+    display: flex; border-top: 1px solid #f0f0f0;
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    z-index: 10;
+  }
+  .tab {
+    flex: 1; text-align: center; font-size: 10px; color: #9a9a9a; padding: 4px 0;
+  }
+  .tab.active { color: var(--brand); font-weight: 600; }
+  .tab-ico { font-size: 19px; display: block; margin-bottom: 2px; }
+  .hint { text-align: center; color: #c3c3c3; font-size: 11px; padding: 18px 0 6px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-mark">联</div>
+      <div>
+        <div class="logo-name">中国联通</div>
+        <div class="logo-en">China unicom</div>
+      </div>
+    </div>
+    <div class="header-set">设置</div>
+  </div>
+  <div class="phone">131&nbsp;****&nbsp;5116 <span class="phone-tag">本月套餐</span></div>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">剩余话费</div>
+    <div class="card-value">336.19<small> 元</small></div>
+    <div class="card-link">点击查看详情</div>
+  </div>
+  <div class="card pink">
+    <div class="card-label">流量</div>
+    <div class="card-value">524.57<small> GB</small></div>
+    <div class="card-link">点击查看详情</div>
+  </div>
+  <div class="card">
+    <div class="card-label">语音</div>
+    <div class="card-value">610<small> 分钟</small></div>
+    <div class="card-link">点击查看详情</div>
+  </div>
+</div>
+
+<div class="search">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b3b3b3" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+  <input placeholder="搜索服务、套餐、业务">
+</div>
+
+<div class="section-title"><b>服务</b><span>• 查询更方便</span></div>
+<div class="grid">
+  <div class="grid-item"><div class="grid-icon" style="background:#eef4ff">📋</div><div class="grid-name">办理业务</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#e8f7ee">💰</div><div class="grid-name">话费查询</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#fff3e0">⚡</div><div class="grid-name">充话费</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#fdeef2">💬</div><div class="grid-name">在线客服</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#f3e8ff">📦</div><div class="grid-name">套餐专区</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#e6f7f5">🌐</div><div class="grid-name">宽带服务</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#fff8e1">🎁</div><div class="grid-name">积分商城</div></div>
+  <div class="grid-item"><div class="grid-icon" style="background:#f2f2f2">⋯</div><div class="grid-name">全部</div></div>
+</div>
+
+<div class="service-bar">🎧 在线客服 · 7×24小时 为您服务</div>
+
+<div class="hint">— 界面演示 · 数据为示例 —</div>
+
+<div class="tabbar">
+  <div class="tab active"><span class="tab-ico">🏠</span>首页</div>
+  <div class="tab"><span class="tab-ico">🧭</span>服务</div>
+  <div class="tab"><span class="tab-ico">👤</span>我的</div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  }));
+</script>
+</body>
+</html>
